@@ -47,6 +47,58 @@
       color: #3a3a3a;
       margin-bottom: 0;
     }
+
+    /* ─── Expertise tags ─────────────────────────────────── */
+    .expertise-section {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+      padding: 1.75rem 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .expertise-section h3 {
+      font-size: 1.1rem;
+      color: #5a4a3a;
+      font-weight: 600;
+      margin: 0 0 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: none;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tag-group:last-child { margin-bottom: 0; }
+
+    .tag-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      width: 100%;
+      margin-bottom: 0.1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-family: Georgia, serif;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .tag-ml   { background: #e8f0e4; color: #3a5a2a; border: 1px solid #c5d9bc; }
+    .tag-geo  { background: #e4ecf5; color: #1e3a5f; border: 1px solid #b8cfe0; }
+    .tag-code { background: #f5f0e4; color: #5a4010; border: 1px solid #e0d0a8; }
   </style>
 </head>
 <body>
@@ -88,8 +140,8 @@
     <!-- Intro text + social links -->
     <div class="intro-text">
       <h1>Blair Mirka</h1>
-      <h2>Ph.D. | Geography &amp; Remote Sensing</h2>
-      <p>Welcome to my website! I hold a Ph.D. from the University of New Mexico, where my work focused on GIS, Remote Sensing, Computer Vision, and Digital Museum Studies. This site showcases my research, projects, and professional work using geospatial analysis, machine learning, and remote sensing to better understand complex spatial systems. Take a load off and stay awhile!</p>
+      <h2>Ph.D. | Geography, Remote Sensing &amp; Machine Learning</h2>
+      <p>I'm a geospatial scientist specializing in computer vision, machine learning, and remote sensing applied to ecology and biodiversity. My Ph.D. at the University of New Mexico focused on using 3D photogrammetric modeling and deep learning to automate species identification from museum specimens — bridging natural history collections with modern AI. Take a look around!</p>
 
       <div class="social-links">
         <a href="https://github.com/mirkab" target="_blank" aria-label="GitHub" rel="noopener noreferrer">
@@ -107,6 +159,43 @@
       </div>
     </div>
   </section>
+
+  <!-- Expertise -->
+  <div class="expertise-section">
+    <h3>Expertise</h3>
+
+    <div class="tag-group">
+      <span class="tag-group-label">Machine Learning &amp; Computer Vision</span>
+      <span class="tag tag-ml">Computer Vision</span>
+      <span class="tag tag-ml">Deep Learning</span>
+      <span class="tag tag-ml">Object Detection</span>
+      <span class="tag tag-ml">Synthetic Training Data</span>
+      <span class="tag tag-ml">Species Identification</span>
+      <span class="tag tag-ml">Structure from Motion</span>
+      <span class="tag tag-ml">3D Photogrammetry</span>
+    </div>
+
+    <div class="tag-group">
+      <span class="tag-group-label">Geospatial &amp; Remote Sensing</span>
+      <span class="tag tag-geo">GIS</span>
+      <span class="tag tag-geo">Remote Sensing</span>
+      <span class="tag tag-geo">UAV / Drone Ops (Part 107)</span>
+      <span class="tag tag-geo">Thermal Infrared Imaging</span>
+      <span class="tag tag-geo">ArcGIS Pro</span>
+      <span class="tag tag-geo">QGIS</span>
+      <span class="tag tag-geo">Distance Sampling</span>
+    </div>
+
+    <div class="tag-group">
+      <span class="tag-group-label">Programming &amp; Tools</span>
+      <span class="tag tag-code">Python</span>
+      <span class="tag tag-code">R</span>
+      <span class="tag tag-code">SQL</span>
+      <span class="tag tag-code">JavaScript</span>
+      <span class="tag tag-code">Agisoft Metashape</span>
+      <span class="tag tag-code">Blender</span>
+    </div>
+  </div>
 
   <!-- Recent Publications -->
   <div class="newspaper-box">
