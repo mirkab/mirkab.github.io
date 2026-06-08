@@ -1,0 +1,391 @@
+/* ─── Google Fonts ───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+/* ─── CSS Variables ──────────────────────────────────────── */
+:root {
+  --color-bg:             #fdfaf4;
+  --color-sidebar-bg:     #f5f1ea;
+  --color-sidebar-border: #d4c9b8;
+  --color-text:           #2e2e2e;
+  --color-heading:        #3a2c1a;
+  --color-accent:         #62704d;
+  --color-accent-dark:    #4a5638;
+  --color-link:           #2a4a42;
+  --color-divider:        #d4c5a2;
+  --font-serif:           'EB Garamond', Georgia, serif;
+  --sidebar-width:        220px;
+}
+
+/* ─── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Body ───────────────────────────────────────────────── */
+body {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  background-image: url('images/Jpegs/BBBackground.jpg');
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--color-text);
+}
+
+/* ─── Sidebar ────────────────────────────────────────────── */
+nav.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background-color: var(--color-sidebar-bg);
+  border-right: 1px solid var(--color-sidebar-border);
+  padding: 2rem 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+nav.sidebar a {
+  color: var(--color-text);
+  font-family: Georgia, serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.65rem 1rem;
+  display: block;
+  text-decoration: none;
+  border-bottom: 1px solid #e2ddd4;
+  transition: background-color 0.2s ease;
+}
+
+nav.sidebar a:hover {
+  background-color: #eae7e2;
+}
+
+nav.sidebar a.active {
+  background-color: #dcd6cb;
+  border-left: 4px solid var(--color-accent);
+  font-weight: bold;
+}
+
+/* ─── Main Content ───────────────────────────────────────── */
+main.content {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  padding: 2.5rem 2rem;
+  box-sizing: border-box;
+}
+
+/* ─── Headings ───────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  color: var(--color-heading);
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2.4rem;
+  border-bottom: 1px solid var(--color-divider);
+  padding-bottom: 0.4rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+/* ─── Accessibility Controls ─────────────────────────────── */
+.accessibility-controls {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+#accessibility-toggle {
+  background-color: var(--color-accent);
+  color: #fff;
+  border: none;
+  padding: 0.5em 1em;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+  font-family: Georgia, serif;
+  transition: background-color 0.2s ease;
+}
+
+#accessibility-toggle:hover {
+  background-color: var(--color-accent-dark);
+}
+
+#accessibility-menu {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#accessibility-menu[hidden] { display: none; }
+
+#accessibility-menu label {
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+#accessibility-menu select,
+#accessibility-menu button {
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+/* ─── High Contrast Mode ─────────────────────────────────── */
+body.high-contrast {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+body.high-contrast nav.sidebar {
+  background-color: #111 !important;
+  border-color: #444 !important;
+}
+
+body.high-contrast nav.sidebar a {
+  color: #fff !important;
+  border-color: #444 !important;
+}
+
+body.high-contrast nav.sidebar a:hover,
+body.high-contrast nav.sidebar a.active {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+
+body.high-contrast .accessibility-controls button,
+body.high-contrast .accessibility-controls select {
+  background-color: #fff !important;
+  color: #000 !important;
+  border: 1px solid #000 !important;
+}
+
+/* ─── Font Size Classes ──────────────────────────────────── */
+body.font-small  { font-size: 14px; }
+body.font-medium { font-size: 16px; }
+body.font-large  { font-size: 20px; }
+
+/* ─── Social Links ───────────────────────────────────────── */
+.social-links {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.social-links a img {
+  width: 38px;
+  height: 38px;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  filter: grayscale(30%);
+}
+
+.social-links a:hover img {
+  filter: none;
+  transform: scale(1.15);
+}
+
+/* ─── Profile Photo ──────────────────────────────────────── */
+.profile-photo img {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.22);
+  border: 3px solid #3a2c1a;
+  display: block;
+}
+
+/* ─── Publications Box ───────────────────────────────────── */
+.newspaper-box {
+  background-color: #fffef9;
+  border: 1px solid #d4c9b8;
+  border-radius: 6px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+.newspaper-box:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.headline {
+  font-size: 1.35rem;
+  border-bottom: 1px solid #c5b99a;
+  padding-bottom: 0.4rem;
+  margin: 0 0 1rem;
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+.pub-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pub-list li {
+  margin-bottom: 1.1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #ede8de;
+}
+
+.pub-list li:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.pub-list a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-link);
+  font-size: 0.95rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pub-list a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.pub-meta {
+  font-size: 0.83rem;
+  color: #777;
+  margin-top: 0.2rem;
+  display: block;
+  font-style: italic;
+}
+
+/* ─── Map ────────────────────────────────────────────────── */
+#map {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+.map-container {
+  flex: 1 1 50%;
+  min-width: 0;
+  height: clamp(300px, 40vw, 560px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ─── Slideshow ──────────────────────────────────────────── */
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 35vw, 480px);
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.slideshow img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slideshow img.active { opacity: 1; }
+
+/* ─── Leaflet Legend ─────────────────────────────────────── */
+.legend {
+  background: white;
+  padding: 10px;
+  line-height: 1.5;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+  color: #333;
+}
+
+.legend h4 { margin: 0 0 5px; font-size: 1rem; }
+
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.leaflet-control a {
+  background-color: white;
+  text-align: center;
+  text-decoration: none;
+  line-height: 26px;
+  font-size: 18px;
+  color: black;
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+/* ─── Responsive — Mobile ────────────────────────────────── */
+@media (max-width: 768px) {
+  nav.sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    gap: 0.25rem;
+    border-right: none;
+    border-bottom: 1px solid var(--color-sidebar-border);
+    overflow-x: auto;
+  }
+
+  nav.sidebar a {
+    padding: 0.4rem 0.75rem;
+    border-bottom: none;
+    white-space: nowrap;
+    font-size: 0.88rem;
+  }
+
+  nav.sidebar a.active {
+    border-left: none;
+    border-bottom: 3px solid var(--color-accent);
+  }
+
+  .accessibility-controls {
+    margin-top: 0;
+    margin-left: auto;
+    padding-top: 0;
+  }
+
+  main.content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Blair Mirka</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text&display=swap');
+
+    /* Override body background for contact page — Wood texture */
+    body {
+      background-image: url(images/Jpegs/Wood.jpg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .content-area {
+      margin-left: var(--sidebar-width, 220px);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .card {
+      width: min(580px, 100%);
+      background-color: #fff8f0;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      padding: 3rem 3rem 2.5rem;
+      transform: rotate(-1.5deg);
+      position: relative;
+    }
+
+    .card h1 {
+      font-size: 2.4rem;
+      font-family: 'Playfair Display', serif;
+      margin: 0 0 0.4rem;
+      color: #3B4049;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin: 0 0 1.25rem;
+      font-weight: 400;
+      color: #3B4049;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .card .info {
+      font-size: 1.1rem;
+      line-height: 2;
+      color: #3B4049;
+      font-family: 'Crimson Text', serif;
+    }
+
+    .card .info a {
+      color: #3B4049;
+      text-decoration: none;
+    }
+
+    .card .info a:hover {
+      text-decoration: underline;
+    }
+
+    .seal {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 55px;
+      height: 55px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 50px;
+      transform: rotate(15deg);
+      transition: filter 0.2s ease;
+    }
+
+    .seal:hover { filter: drop-shadow(0 0 6px rgba(0,0,0,0.4)); }
+    .seal:focus { outline: 2px solid #3B4049; outline-offset: 4px; }
+
+    /* Tooltip */
+    .seal::after {
+      content: attr(title);
+      position: absolute;
+      bottom: 110%;
+      right: 50%;
+      transform: translateX(50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10;
+    }
+
+    .seal:hover::after,
+    .seal:focus::after { opacity: 1; }
+
+    @media print {
+      body { background: white; }
+      nav.sidebar, .seal { display: none; }
+      .content-area { margin-left: 0; }
+      .card { transform: none; box-shadow: none; }
+    }
+
+    @media (max-width: 768px) {
+      .content-area { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar" role="navigation" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html">Research</a>
+    <a href="models.html">3D Models</a>
+    <a href="cv.html">CV</a>
+    <a href="contact.html" class="active">Contact</a>
+
+    <section class="accessibility-controls" aria-label="Accessibility Controls">
+      <button id="accessibility-toggle"
+              aria-expanded="false"
+              aria-controls="accessibility-menu">
+        Accessibility
+      </button>
+      <div id="accessibility-menu" hidden>
+        <label for="font-size-select">Font Size:</label>
+        <select id="font-size-select">
+          <option value="font-small">Small</option>
+          <option value="font-medium" selected>Medium</option>
+          <option value="font-large">Large</option>
+        </select>
+        <button id="tts-button">Listen to Content</button>
+      </div>
+    </section>
+  </nav>
+
+  <div class="content-area">
+    <div class="card">
+      <h1>Blair Mirka</h1>
+      <h2>Ph.D. Candidate, Geography<br>University of New Mexico</h2>
+      <div class="info">
+        <em>Available for collaborations &amp; freelance projects!</em><br>
+        📍 Albuquerque, NM<br>
+        ✉️ <a href="mailto:bmirka@unm.edu">bmirka@unm.edu</a><br>
+        🌐 <a href="https://mirkab.github.io/" target="_blank" rel="noopener noreferrer">blairmirka.com</a><br>
+        🧬 <a href="https://orcid.org/0000-0003-4564-1242" target="_blank" rel="noopener noreferrer">ORCID: 0000-0003-4564-1242</a>
+      </div>
+      <button class="seal" title="Print / Save as PDF" onclick="window.print()" aria-label="Print or save as PDF">
+        🪲
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('accessibility-toggle');
+    const menu = document.getElementById('accessibility-menu');
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      menu.hidden = expanded;
+    });
+
+    document.getElementById('font-size-select').addEventListener('change', (e) => {
+      document.body.classList.remove('font-small', 'font-medium', 'font-large');
+      document.body.classList.add(e.target.value);
+    });
+
+    document.getElementById('tts-button').addEventListener('click', () => {
+      const content = document.querySelector('.card');
+      if (!content) return;
+      if (speechSynthesis.speaking) return speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(content.innerText));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Models | Blair Mirka</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-papbNFjR3yVp93pL9TOn6vQhOxD9XxSrklRb6XT2NCPGlJ/XIcNVGfWnO7yCQFEQNVvl5x5heq4zv9joSu8h6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─── Models grid ────────────────────────────────────── */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 1100px) and (min-width: 769px) {
+      .models-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .models-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Model card */
+    .model-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .model-card:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Responsive 16:9 iframe wrapper */
+    .model-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+
+    .model-embed iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .model-info {
+      padding: 1rem 1.25rem;
+    }
+
+    .model-info h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.1rem;
+      border-bottom: none;
+      color: var(--color-heading, #3a2c1a);
+    }
+
+    .model-info p {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .model-info a.sketchfab-link {
+      font-size: 0.85rem;
+      color: var(--color-link, #1a5276);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .model-info a.sketchfab-link:hover { text-decoration: underline; }
+
+    .page-intro {
+      color: #555;
+      font-size: 1rem;
+      margin: 0.25rem 0 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar" role="navigation" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html">Research</a>
+    <a href="models.html" class="active">3D Models</a>
+    <a href="cv.html">CV</a>
+    <a href="contact.html">Contact</a>
+
+    <section class="accessibility-controls" aria-label="Accessibility Controls">
+      <button id="accessibility-toggle"
+              aria-expanded="false"
+              aria-controls="accessibility-menu">
+        Accessibility
+      </button>
+      <div id="accessibility-menu" hidden>
+        <label for="font-size-select">Font Size:</label>
+        <select id="font-size-select">
+          <option value="font-small">Small</option>
+          <option value="font-medium" selected>Medium</option>
+          <option value="font-large">Large</option>
+        </select>
+        <button id="tts-button">Listen to Content</button>
+      </div>
+    </section>
+  </nav>
+
+  <main class="content" role="main" tabindex="0">
+    <h1>3D Models</h1>
+    <p class="page-intro">Interactive 3D models from my research. Click and drag to explore each model.</p>
+
+    <div class="models-grid">
+
+      <div class="model-card">
+        <div class="model-embed">
+          <iframe title="Ellipsoptera nevadica"
+            src="https://sketchfab.com/3d-models/ellipsoptera-nevadica-16f729e63d28401f83c73b1adf962b26/embed?autostart=0&ui_theme=dark"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div class="model-info">
+          <h2>Ellipsoptera nevadica</h2>
+          <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
+          <a class="sketchfab-link" href="https://sketchfab.com/3d-models/ellipsoptera-nevadica-16f729e63d28401f83c73b1adf962b26" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-embed">
+          <iframe title="Eunota cicumpicta"
+            src="https://sketchfab.com/3d-models/eunota-cicumpicta-b3eccc66a0844f56bfe5d99f7fe567d1/embed?autostart=0&ui_theme=dark"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div class="model-info">
+          <h2>Eunota cicumpicta</h2>
+          <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
+          <a class="sketchfab-link" href="https://sketchfab.com/3d-models/eunota-cicumpicta-b3eccc66a0844f56bfe5d99f7fe567d1" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-embed">
+          <iframe title="Cicindela tranquebarica"
+            src="https://sketchfab.com/3d-models/cicindela-tranquebarica-780ed6c6558741539f54c22452f9891d/embed?autostart=0&ui_theme=dark"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div class="model-info">
+          <h2>Cicindela tranquebarica</h2>
+          <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
+          <a class="sketchfab-link" href="https://sketchfab.com/3d-models/cicindela-tranquebarica-780ed6c6558741539f54c22452f9891d" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-embed">
+          <iframe title="Colliuris pensylvanica"
+            src="https://sketchfab.com/3d-models/colliuris-pensylvanica-208bb24ff1584b8cb5f1198f698bde72/embed?autostart=0&ui_theme=dark"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div class="model-info">
+          <h2>Colliuris pensylvanicae</h2>
+          <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
+          <a class="sketchfab-link" href="https://sketchfab.com/3d-models/colliuris-pensylvanica-208bb24ff1584b8cb5f1198f698bde72" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-embed">
+          <iframe title="Pasimachus obsoletus"
+            src="https://sketchfab.com/3d-models/pasimachus-obsoletus-dc6c4cdd2e44402fb5cdb1f97147a87b/embed?autostart=0&ui_theme=dark"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div class="model-info">
+          <h2>Pasimachus obsoletus</h2>
+          <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
+          <a class="sketchfab-link" href="https://sketchfab.com/3d-models/pasimachus-obsoletus-dc6c4cdd2e44402fb5cdb1f97147a87b" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-embed">
+          <iframe title="Cicindela pluchra"
+            src="https://sketchfab.com/3d-models/cicindela-pluchra-9e077016ca884e218e7a92447be0947b/embed?autostart=0&ui_theme=dark"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div class="model-info">
+          <h2>Cicindela pluchra</h2>
+          <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
+          <a class="sketchfab-link" href="https://sketchfab.com/3d-models/cicindela-pluchra-9e077016ca884e218e7a92447be0947b" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-embed">
+          <iframe title="Cicindela scutellaris"
+            src="https://sketchfab.com/3d-models/cicindela-scutellaris-1e23f6083d594f0bb8d704ee671d42f7/embed?autostart=0&ui_theme=dark"
+            allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <div class="model-info">
+          <h2>Cicindela scutellaris</h2>
+          <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
+          <a class="sketchfab-link" href="https://sketchfab.com/3d-models/cicindela-scutellaris-1e23f6083d594f0bb8d704ee671d42f7" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('accessibility-toggle');
+    const menu = document.getElementById('accessibility-menu');
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      menu.hidden = expanded;
+    });
+
+    document.getElementById('font-size-select').addEventListener('change', (e) => {
+      document.body.classList.remove('font-small', 'font-medium', 'font-large');
+      document.body.classList.add(e.target.value);
+    });
+
+    document.getElementById('tts-button').addEventListener('click', () => {
+      const main = document.querySelector('main.content');
+      if (!main) return;
+      if (speechSynthesis.speaking) return speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(main.innerText));
+    });
+  </script>
+</body>
+</html>

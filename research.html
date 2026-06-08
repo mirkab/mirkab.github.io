@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research | Blair Mirka</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* ─── Research page layout ───────────────────────────── */
+    main.content {
+      background-color: rgba(224, 222, 219, 0.85);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      background: white;
+      border: 1px solid #d4c9b8;
+      padding: 0.65rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: var(--font-serif, 'EB Garamond', Georgia, serif);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    .tab-button:hover {
+      background: #8e8e8e;
+      color: white;
+    }
+
+    .tab-button.active {
+      background: #014325;
+      color: white;
+      font-weight: bold;
+      border-color: #014325;
+    }
+
+    /* Tab panels */
+    .tab-content {
+      display: none;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .tab-content.active { display: block; }
+
+    /* Images grid */
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .images-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .images-grid img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 600px) {
+      .images-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Publications list */
+    .publications {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.5rem;
+    }
+
+    .publications li {
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .publications li a {
+      color: var(--color-link, #2a4a42);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .publications li a:hover {
+      text-decoration: underline;
+      color: var(--color-accent, #62704d);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      cursor: zoom-out;
+    }
+
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 6px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      object-fit: contain;
+      background: white;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar" role="navigation" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="research.html" class="active">Research</a>
+    <a href="models.html">3D Models</a>
+    <a href="cv.html">CV</a>
+    <a href="contact.html">Contact</a>
+
+    <section class="accessibility-controls" aria-label="Accessibility Controls">
+      <button id="accessibility-toggle"
+              aria-expanded="false"
+              aria-controls="accessibility-menu">
+        Accessibility
+      </button>
+      <div id="accessibility-menu" hidden>
+        <label for="font-size-select">Font Size:</label>
+        <select id="font-size-select">
+          <option value="font-small">Small</option>
+          <option value="font-medium" selected>Medium</option>
+          <option value="font-large">Large</option>
+        </select>
+        <button id="tts-button">Listen to Content</button>
+      </div>
+    </section>
+  </nav>
+
+  <main class="content" role="main" aria-live="polite" aria-atomic="true" tabindex="0">
+    <h1>Research Projects</h1>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-button active" role="tab" aria-selected="true"
+              aria-controls="dissertation" id="tab-dissertation">Dissertation</button>
+      <button class="tab-button" role="tab" aria-selected="false"
+              aria-controls="camera-trap" id="tab-camera-trap">Camera Trap Distance Estimation</button>
+      <button class="tab-button" role="tab" aria-selected="false"
+              aria-controls="uav-thermal" id="tab-uav-thermal">UAV Thermal Detection of Primates</button>
+    </div>
+
+    <section id="dissertation" class="tab-content active" role="tabpanel"
+             aria-labelledby="tab-dissertation" tabindex="0">
+      <div class="images-grid">
+        <img src="images/Jpegs/Fig_Beetles.jpg" alt="Pinned Beetle Specimens" />
+        <img src="images/Jpegs/AI beetles.jpg" alt="AI Model Output identifying beetles" />
+        <img src="images/Jpegs/3D Models.jpg" alt="3D models of pinned specimens vs the raw image" />
+      </div>
+      <p>This research explores the use of 3D models generated from museum specimens as synthetic training data for computer vision, with a focus on ground beetles (Carabidae). Using Structure from Motion, a photogrammetric modeling technique, this research seeks to incorporate rare and elusive morphologies into training datasets to improve species identification accuracy. This work focuses on improving biodiversity monitoring and automated species recognition, supporting conservation efforts and ecological studies in remote or challenging environments.</p>
+      <h3>Publications</h3>
+      <ul class="publications">
+        <li>Blair Mirka, Christopher Lippitt. <a href="https://pubmed.ncbi.nlm.nih.gov/41584869/" target="_blank" rel="noopener noreferrer">Labeled 2D images from 3D models of museum specimens; The impact of Structure from Motion modeling parameters on rendered 2D images</a>. <em>ZooKeys (2025)</em></li>
+      </ul>
+    </section>
+
+    <section id="camera-trap" class="tab-content" role="tabpanel"
+             aria-labelledby="tab-camera-trap" tabindex="0">
+      <div class="images-grid">
+        <img src="images/Jpegs/1-s2.0-S1574954125001293-gr3.jpg" alt="Depth Map Image" />
+        <img src="images/Jpegs/1-s2.0-S1574954125001293-gr2_lrg.jpg" alt="Imaging Pattern and Site Dynamics" />
+        <img src="images/Jpegs/1-s2.0-S1574954125001293-gr4_lrg.jpg" alt="Animals in Camera Trap images with Bounding Boxes" />
+      </div>
+      <p>This research explores the use of Structure from Motion to create distance estimations for wildlife sightings from camera trap images. When coupled with automated species identification through computer vision, this presents a clear pathway to fully automated distance estimations — a critical step in acquiring animal abundance estimations for repeatable and cost-effective survey data.</p>
+      <h3>Selected Publications</h3>
+      <ul class="publications">
+        <li><a href="https://www.sciencedirect.com/science/article/pii/S1574954125001293#f001" target="_blank" rel="noopener noreferrer">Mirka et al. (2025). A photogrammetric approach to the estimation of distance to animals in camera trap images. <i class="fa fa-external-link-alt"></i></a></li>
+      </ul>
+    </section>
+
+    <section id="uav-thermal" class="tab-content" role="tabpanel"
+             aria-labelledby="tab-uav-thermal" tabindex="0">
+      <div class="images-grid">
+        <img src="images/Jpegs/flir_20190801T064549.jpg" alt="Thermal Monkey Image" />
+        <img src="images/Jpegs/A-comparison-of-images-in-a-time-sequence-The-first-image-a-compared-to-the-second_W640.jpg" alt="UAV thermal image comparison" />
+        <img src="images/Jpegs/PXL_20250402_132412092.jpg" alt="UAV thermal field photo" />
+      </div>
+      <p>This project investigates the application of unmanned aerial vehicles (UAVs) equipped with thermal imaging sensors to detect primates in densely vegetated tropical forest environments. By leveraging the thermal contrast between warm-bodied animals and their cooler surroundings, this approach offers a promising method for overcoming the visual limitations posed by canopy cover and complex forest structure. The study integrates remote sensing methodologies with photogrammetric techniques to enhance spatial accuracy and detection reliability. High-resolution thermal data are georeferenced and processed to identify potential primate signatures, which are then validated against ground-truthed observations or known locations. This interdisciplinary approach aims to improve wildlife monitoring efforts, especially in areas where traditional ground surveys are logistically challenging or ecologically disruptive.</p>
+      <h3>Selected Publications</h3>
+      <ul class="publications">
+        <li><a href="https://www.researchgate.net/publication/361384951_Evaluation_of_thermal_infrared_imaging_from_uninhabited_aerial_vehicles_for_arboreal_wildlife_surveillance" target="_blank" rel="noopener noreferrer">Mirka et al. (2021). Evaluation of thermal infrared imaging from uninhabited aerial vehicles for arboreal wildlife surveillance <i class="fa fa-external-link-alt"></i></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged research image" />
+  </div>
+
+  <script>
+    // ── Tabs ─────────────────────────────────────────────────
+    const tabs = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tabContents.forEach(tc => tc.classList.remove('active'));
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const target = document.getElementById(tab.getAttribute('aria-controls'));
+        target.classList.add('active');
+        target.focus();
+      });
+    });
+
+    // ── Lightbox ─────────────────────────────────────────────
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('.images-grid img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+      lightboxImg.src = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ── Accessibility ─────────────────────────────────────────
+    const toggleBtn = document.getElementById('accessibility-toggle');
+    const accessMenu = document.getElementById('accessibility-menu');
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      accessMenu.hidden = expanded;
+    });
+
+    document.getElementById('font-size-select').addEventListener('change', (e) => {
+      document.body.classList.remove('font-small', 'font-medium', 'font-large');
+      document.body.classList.add(e.target.value);
+    });
+
+    document.getElementById('tts-button').addEventListener('click', () => {
+      const main = document.querySelector('main.content');
+      if (!main) return;
+      if (speechSynthesis.speaking) return speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(main.innerText));
+    });
+  </script>
+</body>
+</html>
