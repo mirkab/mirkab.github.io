@@ -5,9 +5,101 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blair Mirka | Home</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        integrity="sha512-papbNFjR3yVp93pL9TOn6vQhOxD9XxSrklRb6XT2NCPGlJ/XIcNVGfWnO7yCQFEQNVvl5x5heq4zv9joSu8h6A=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    integrity="sha512-papbNFjR3yVp93pL9TOn6vQhOxD9XxSrklRb6XT2NCPGlJ/XIcNVGfWnO7yCQFEQNVvl5x5heq4zv9joSu8h6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─── Home page layout ───────────────────────────────── */
+    .home-hero {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .intro-text {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .intro-text h1 {
+      margin-top: 0;
+      font-size: 2.6rem;
+    }
+
+    .intro-text h2 {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #5a4a3a;
+      border-bottom: none;
+      margin-top: -0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .intro-text p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #3a3a3a;
+      margin-bottom: 0;
+    }
+
+    /* ─── Expertise tags ─────────────────────────────────── */
+    .expertise-section {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+      padding: 1.75rem 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .expertise-section h3 {
+      font-size: 1.1rem;
+      color: #5a4a3a;
+      font-weight: 600;
+      margin: 0 0 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: none;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tag-group:last-child { margin-bottom: 0; }
+
+    .tag-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      width: 100%;
+      margin-bottom: 0.1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-family: Georgia, serif;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .tag-ml   { background: #e8f0e4; color: #3a5a2a; border: 1px solid #c5d9bc; }
+    .tag-geo  { background: #e4ecf5; color: #1e3a5f; border: 1px solid #b8cfe0; }
+    .tag-code { background: #f5f0e4; color: #5a4010; border: 1px solid #e0d0a8; }
+  </style>
 </head>
 <body>
 
@@ -20,7 +112,9 @@
   <a href="contact.html">Contact</a>
 
   <section class="accessibility-controls" aria-label="Accessibility Controls">
-    <button id="accessibility-toggle" aria-expanded="false" aria-controls="accessibility-menu">
+    <button id="accessibility-toggle"
+            aria-expanded="false"
+            aria-controls="accessibility-menu">
       Accessibility
     </button>
     <div id="accessibility-menu" hidden>
@@ -35,19 +129,19 @@
   </section>
 </nav>
 
-<div class="intro-wrapper">
-  <main class="intro-card" tabindex="0" aria-label="Introduction">
+<main class="content" tabindex="0">
 
+  <section class="home-hero">
     <!-- Profile photo -->
-    <div class="profile-photo">
+    <div class="profile-photo" style="flex-shrink: 0;">
       <img src="images/Jpegs/PXL_20230610_144133830.jpg" alt="Photo of Blair Mirka" />
     </div>
 
     <!-- Intro text + social links -->
     <div class="intro-text">
       <h1>Blair Mirka</h1>
-      <h2>Ph.D. Candidate</h2>
-      <p>Welcome to my website! I hold a Ph.D. from the University of New Mexico, where my work focused on GIS, Remote Sensing, Computer Vision, and Digital Museum Studies. This site showcases my research, projects, and professional work using geospatial analysis, machine learning, and remote sensing to better understand complex spatial systems. Take a load off and stay awhile!</p>
+      <h2>Ph.D. | Geography, Remote Sensing &amp; Machine Learning</h2>
+      <p>I'm a geospatial scientist specializing in computer vision, machine learning, and remote sensing applied to ecology and biodiversity. My Ph.D. at the University of New Mexico focused on using 3D photogrammetric modeling and deep learning to automate species identification from museum specimens — bridging natural history collections with modern AI. Take a look around!</p>
 
       <div class="social-links">
         <a href="https://github.com/mirkab" target="_blank" aria-label="GitHub" rel="noopener noreferrer">
@@ -64,36 +158,74 @@
         </a>
       </div>
     </div>
+  </section>
 
-    <!-- Recent Publications -->
-    <div class="newspaper-box">
-      <h2 class="headline">Recent Publications</h2>
-      <ul class="pub-list">
-        <li>
-          <a href="https://www.sciencedirect.com/science/article/pii/S1574954125001293?via%3Dih" target="_blank" rel="noopener noreferrer">
-            Photogrammetric Approach to the Estimation of Distance to Animals in Camera Trap Images
-          </a>
-          <span class="pub-meta">2025 · Ecological Informatics</span>
-        </li>
-        <li>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/41584869/" target="_blank" rel="noopener noreferrer">
-            Labeled 2D Images from 3D Models of Museum Specimens
-          </a>
-          <span class="pub-meta">2025 · ZooKeys</span>
-        </li>
-        <li>
-          <a href="https://www.researchgate.net/publication/361384951_Evaluation_of_thermal_infrared_imaging_from_uninhabited_aerial_vehicles_for_arboreal_wildlife_surveillance" target="_blank" rel="noopener noreferrer">
-            Evaluation of Thermal Infrared Imaging from UAVs for Arboreal Wildlife Surveillance
-          </a>
-          <span class="pub-meta">2022 · Environmental Monitoring and Assessment</span>
-        </li>
-      </ul>
+  <!-- Expertise -->
+  <div class="expertise-section">
+    <h3>Expertise</h3>
+
+    <div class="tag-group">
+      <span class="tag-group-label">Machine Learning &amp; Computer Vision</span>
+      <span class="tag tag-ml">Computer Vision</span>
+      <span class="tag tag-ml">Deep Learning</span>
+      <span class="tag tag-ml">Object Detection</span>
+      <span class="tag tag-ml">Synthetic Training Data</span>
+      <span class="tag tag-ml">Species Identification</span>
+      <span class="tag tag-ml">Structure from Motion</span>
+      <span class="tag tag-ml">3D Photogrammetry</span>
     </div>
 
-  </main>
-</div>
+    <div class="tag-group">
+      <span class="tag-group-label">Geospatial &amp; Remote Sensing</span>
+      <span class="tag tag-geo">GIS</span>
+      <span class="tag tag-geo">Remote Sensing</span>
+      <span class="tag tag-geo">UAV / Drone Ops (Part 107)</span>
+      <span class="tag tag-geo">Thermal Infrared Imaging</span>
+      <span class="tag tag-geo">ArcGIS Pro</span>
+      <span class="tag tag-geo">QGIS</span>
+      <span class="tag tag-geo">Distance Sampling</span>
+    </div>
+
+    <div class="tag-group">
+      <span class="tag-group-label">Programming &amp; Tools</span>
+      <span class="tag tag-code">Python</span>
+      <span class="tag tag-code">R</span>
+      <span class="tag tag-code">SQL</span>
+      <span class="tag tag-code">JavaScript</span>
+      <span class="tag tag-code">Agisoft Metashape</span>
+      <span class="tag tag-code">Blender</span>
+    </div>
+  </div>
+
+  <!-- Recent Publications -->
+  <div class="newspaper-box">
+    <h2 class="headline">Recent Publications</h2>
+    <ul class="pub-list">
+      <li>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/41584869/" target="_blank" rel="noopener noreferrer">
+          Labeled 2D images from 3D models of museum specimens; The impact of Structure from Motion modeling parameters on rendered 2D images
+        </a>
+        <span class="pub-meta">2025 • ZooKeys</span>
+      </li>
+      <li>
+        <a href="https://www.sciencedirect.com/science/article/pii/S1574954125001293?via%3Dih" target="_blank" rel="noopener noreferrer">
+          Photogrammetric Approach to the Estimation of Distance to Animals in Camera Trap Images
+        </a>
+        <span class="pub-meta">2025 • Ecological Informatics</span>
+      </li>
+      <li>
+        <a href="https://www.researchgate.net/publication/361384951_Evaluation_of_thermal_infrared_imaging_from_uninhabited_aerial_vehicles_for_arboreal_wildlife_surveillance" target="_blank" rel="noopener noreferrer">
+          Evaluation of Thermal Infrared Imaging from Uninhabited Aerial Vehicles for Arboreal Wildlife Surveillance
+        </a>
+        <span class="pub-meta">2022 • Environmental Monitoring and Assessment</span>
+      </li>
+    </ul>
+  </div>
+
+</main>
 
 <script>
+  // Accessibility toggle
   const toggleBtn = document.getElementById('accessibility-toggle');
   const menu = document.getElementById('accessibility-menu');
 
@@ -103,13 +235,13 @@
     menu.hidden = expanded;
   });
 
-  document.getElementById('font-size-select').addEventListener('change', e => {
+  document.getElementById('font-size-select').addEventListener('change', (e) => {
     document.body.classList.remove('font-small', 'font-medium', 'font-large');
     document.body.classList.add(e.target.value);
   });
 
   document.getElementById('tts-button').addEventListener('click', () => {
-    const main = document.querySelector('.intro-card');
+    const main = document.querySelector('main.content');
     if (!main) return;
     if (speechSynthesis.speaking) return speechSynthesis.cancel();
     speechSynthesis.speak(new SpeechSynthesisUtterance(main.innerText));
