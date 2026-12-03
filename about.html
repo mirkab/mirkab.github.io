@@ -4,14 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About | Blair Mirka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="js/font-size.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <nav class="sidebar" role="navigation" aria-label="Primary navigation">
+  <div class="nav-brand" aria-hidden="true"><span class="nav-brand-name">Blair Mirka</span></div>
   <a href="index.html">Home</a>
-  <a href="about.html" class="active">About</a>
+  <a href="about.html" class="active" aria-current="page">About</a>
   <a href="research.html">Research</a>
   <a href="models.html">3D Models</a>
   <a href="cv.html">CV</a>
@@ -33,15 +40,16 @@
   </section>
 </nav>
 
-<div class="about-outer">
-  <main class="content" tabindex="0" aria-label="About Blair Mirka">
-    <section class="about-container">
+<main id="main" class="content" tabindex="-1" aria-label="About Blair Mirka">
+    <!-- "Map on a table": the map fills the page; the photo print and the
+         field note are laid on top of it in the bottom-right corner. -->
+    <section class="about-table">
 
-      <div class="slideshow-text">
-        <div class="slideshow" aria-label="Field photos slideshow">
-          <img src="images/Jpegs/PXL_20220821_175353205~2.jpg" alt="Blair in the field" class="slide active" />
+      <div class="slideshow-text about-pinned">
+        <div class="slideshow photo-print" aria-label="Field photos slideshow">
+          <img src="images/derived/about-field.jpg" width="510" height="674" alt="Blair in the field" class="slide active" />
         </div>
-        <div class="text-box">
+        <div class="text-box field-note">
           <h1>About Me</h1>
           <p>I hold a Ph.D. specializing in GIS, Remote Sensing, Museum Studies, and Computer Vision. My work has taken me to forests, archives, and research labs around the world. I enjoy combining digital technologies with the natural sciences to explore and understand complex systems. Click around the map to the right to learn more!</p>
         </div>
@@ -52,8 +60,7 @@
       </div>
 
     </section>
-  </main>
-</div>
+</main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -69,10 +76,18 @@
   }
 
   // ── Map ────────────────────────────────────────────────────────
-  const map = L.map('map').setView([40.7128, -60.0060], 2.4);
+  // Home view: fit every marker into the part of the map that the photo and
+  // field note (laid on top, bottom-right on wide screens) do not cover.
+  function homeView() {
+    const bounds = L.latLngBounds(points.map(p => p.coords));
+    const pinned = document.querySelector('.about-pinned');
+    const covered = getComputedStyle(pinned).position === 'absolute' ? pinned.offsetWidth + 40 : 0;
+    map.fitBounds(bounds, { paddingTopLeft: [60, 60], paddingBottomRight: [covered + 30, 60], maxZoom: 4 });
+  }
+  const map = L.map('map').setView([40.7128, -60.0060], 2);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors'
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   const resetViewControl = L.control({ position: 'topleft' });
@@ -84,7 +99,7 @@
     button.title = 'Reset Map View';
     L.DomEvent.on(button, 'click', e => {
       L.DomEvent.preventDefault(e);
-      map.setView([40.7128, -60.0060], 2.4);
+      homeView();
     });
     return div;
   };
@@ -115,12 +130,15 @@
     { coords: [34.33792, -106.97586], label: 'Sevilleta National Wildlife Refuge',             color: 'green' },
   ];
 
+  // Category colours from the site palette (thermal / forest / water)
+  const COLORS = { red: '#D9622B', green: '#2E8B57', blue: '#2B7FA8' };
+
   points.forEach(p => {
     const marker = L.circleMarker(p.coords, {
       radius: 7,
-      fillColor: p.color,
-      color: '#333',
-      weight: 1,
+      fillColor: COLORS[p.color],
+      color: '#FFFFFF',
+      weight: 1.5,
       opacity: 1,
       fillOpacity: 0.9
     }).bindPopup(p.label)
@@ -138,10 +156,10 @@
     const div = L.DomUtil.create('div', 'legend');
     div.innerHTML = '<h4>Legend</h4>';
     for (const category in categoryGroups) {
-      const color = category === 'Education' ? 'red' : category === 'Research' ? 'green' : 'blue';
+      const color = category === 'Education' ? COLORS.red : category === 'Research' ? COLORS.green : COLORS.blue;
       div.innerHTML += `
-        <label style="display:flex;align-items:center;font-size:0.85rem;cursor:pointer;">
-          <input type="checkbox" class="legend-checkbox" data-category="${category}" checked style="margin-right:6px;">
+        <label>
+          <input type="checkbox" class="legend-checkbox" data-category="${category}" checked>
           <i style="background:${color};"></i>
           ${category}
         </label>`;
@@ -159,7 +177,7 @@
     });
   }, 150);
 
-  setTimeout(() => map.invalidateSize(), 300);
+  setTimeout(() => { map.invalidateSize(); homeView(); }, 300);
 
   // ── Accessibility ──────────────────────────────────────────────
   const toggleBtn = document.getElementById('accessibility-toggle');
@@ -172,8 +190,7 @@
   });
 
   document.getElementById('font-size-select').addEventListener('change', e => {
-    document.body.classList.remove('font-small', 'font-medium', 'font-large');
-    document.body.classList.add(e.target.value);
+    applyFontSize(e.target.value);
   });
 
   document.getElementById('tts-button').addEventListener('click', () => {

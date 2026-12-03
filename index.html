@@ -4,107 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blair Mirka | Home</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    integrity="sha512-papbNFjR3yVp93pL9TOn6vQhOxD9XxSrklRb6XT2NCPGlJ/XIcNVGfWnO7yCQFEQNVvl5x5heq4zv9joSu8h6A=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* ─── Home page layout ───────────────────────────────── */
-    .home-hero {
-      display: flex;
-      gap: 2rem;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      background-color: rgba(255, 255, 255, 0.92);
-      border-radius: 10px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
-      padding: 2.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .intro-text {
-      flex: 1 1 280px;
-      min-width: 0;
-    }
-
-    .intro-text h1 {
-      margin-top: 0;
-      font-size: 2.6rem;
-    }
-
-    .intro-text h2 {
-      font-size: 1.3rem;
-      font-weight: 400;
-      color: #5a4a3a;
-      border-bottom: none;
-      margin-top: -0.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .intro-text p {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: #3a3a3a;
-      margin-bottom: 0;
-    }
-
-    /* ─── Expertise tags ─────────────────────────────────── */
-    .expertise-section {
-      background-color: rgba(255, 255, 255, 0.92);
-      border-radius: 10px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
-      padding: 1.75rem 2.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .expertise-section h3 {
-      font-size: 1.1rem;
-      color: #5a4a3a;
-      font-weight: 600;
-      margin: 0 0 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      border-bottom: none;
-    }
-
-    .tag-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .tag-group:last-child { margin-bottom: 0; }
-
-    .tag-group-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #888;
-      width: 100%;
-      margin-bottom: 0.1rem;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 0.3rem 0.75rem;
-      border-radius: 20px;
-      font-size: 0.88rem;
-      font-family: Georgia, serif;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .tag-ml   { background: #e8f0e4; color: #3a5a2a; border: 1px solid #c5d9bc; }
-    .tag-geo  { background: #e4ecf5; color: #1e3a5f; border: 1px solid #b8cfe0; }
-    .tag-code { background: #f5f0e4; color: #5a4010; border: 1px solid #e0d0a8; }
-  </style>
+  <script src="js/font-size.js"></script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <nav class="sidebar" role="navigation" aria-label="Primary navigation">
-  <a href="index.html" class="active">Home</a>
+  <div class="nav-brand" aria-hidden="true"><span class="nav-brand-name">Blair Mirka</span></div>
+  <a href="index.html" class="active" aria-current="page">Home</a>
   <a href="about.html">About</a>
   <a href="research.html">Research</a>
   <a href="models.html">3D Models</a>
@@ -129,12 +41,12 @@
   </section>
 </nav>
 
-<main class="content" tabindex="0">
+<main id="main" class="content" tabindex="-1">
 
-  <section class="home-hero">
+  <section class="home-hero panel panel--ticks">
     <!-- Profile photo -->
-    <div class="profile-photo" style="flex-shrink: 0;">
-      <img src="images/Jpegs/PXL_20230610_144133830.jpg" alt="Photo of Blair Mirka" />
+    <div class="profile-photo">
+      <img src="images/derived/profile-640.jpg" width="640" height="640" alt="Photo of Blair Mirka" />
     </div>
 
     <!-- Intro text + social links -->
@@ -161,8 +73,8 @@
   </section>
 
   <!-- Expertise -->
-  <div class="expertise-section">
-    <h3>Expertise</h3>
+  <div class="expertise-section panel">
+    <h3 class="rule-head">Expertise</h3>
 
     <div class="tag-group">
       <span class="tag-group-label">Machine Learning &amp; Computer Vision</span>
@@ -198,8 +110,8 @@
   </div>
 
   <!-- Recent Publications -->
-  <div class="newspaper-box">
-    <h2 class="headline">Recent Publications</h2>
+  <div class="newspaper-box panel">
+    <h2 class="headline rule-head">Recent Publications</h2>
     <ul class="pub-list">
       <li>
         <a href="https://pubmed.ncbi.nlm.nih.gov/41584869/" target="_blank" rel="noopener noreferrer">
@@ -208,7 +120,7 @@
         <span class="pub-meta">2025 • ZooKeys</span>
       </li>
       <li>
-        <a href="https://www.sciencedirect.com/science/article/pii/S1574954125001293?via%3Dih" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.sciencedirect.com/science/article/pii/S1574954125001293" target="_blank" rel="noopener noreferrer">
           Photogrammetric Approach to the Estimation of Distance to Animals in Camera Trap Images
         </a>
         <span class="pub-meta">2025 • Ecological Informatics</span>
@@ -221,6 +133,58 @@
       </li>
     </ul>
   </div>
+
+  <!-- Sensor feed: Blair's own imagery as monitor tiles.
+       Channel IDs and detection labels are decorative (aria-hidden);
+       each tile's accessible name comes from its image alt text.
+       All cells are 4:3; box positions (--x/--y/--w/--h) are percentages of the cell. -->
+  <section class="feed" aria-label="Research imagery">
+    <a class="tile tile--therm" href="research.html">
+      <img src="images/derived/tiles/tile-thermal.jpg" width="586" height="388" alt="Thermal monkey image" />
+      <span class="tile-id" aria-hidden="true">TIR · Thermal</span>
+      <span class="tile-box" aria-hidden="true" style="--x:38%;--y:28%;--w:27%;--h:60%"><span class="tile-tag">primate</span></span>
+    </a>
+    <a class="tile tile--sfm" href="models.html">
+      <img src="images/derived/tiles/tile-sfm.jpg" width="600" height="338" alt="3D models of pinned specimens vs raw image" />
+      <span class="tile-id" aria-hidden="true">SfM · 3D</span>
+      <span class="tile-box" aria-hidden="true" style="--x:28%;--y:14%;--w:44%;--h:28%"><span class="tile-tag tile-tag--below">3D model</span></span>
+    </a>
+    <a class="tile tile--det" href="research.html">
+      <img src="images/derived/tiles/tile-detect.jpg" width="600" height="338" alt="AI model output identifying beetles" />
+      <span class="tile-id" aria-hidden="true">CV · Detect</span>
+      <span class="tile-box" aria-hidden="true" style="--x:20%;--y:76%;--w:26%;--h:20%"><span class="tile-tag"><i>Carabidae</i></span></span>
+    </a>
+    <a class="tile tile--cam" href="research.html">
+      <img src="images/derived/tiles/tile-camtrap.jpg" width="370" height="200" alt="Depth map image" />
+      <span class="tile-id" aria-hidden="true">Cam-trap · Depth</span>
+      <span class="tile-box" aria-hidden="true" style="--x:13%;--y:24%;--w:41%;--h:62%"><span class="tile-tag">animal</span></span>
+    </a>
+    <a class="tile tile--fld" href="research.html">
+      <img src="images/derived/tiles/tile-field.jpg" width="470" height="376" loading="lazy" alt="UAV thermal field image" />
+      <span class="tile-id" aria-hidden="true">Field · RGB</span>
+      <span class="tile-box" aria-hidden="true" style="--x:29%;--y:12%;--w:38%;--h:80%"><span class="tile-tag">primate</span></span>
+    </a>
+    <a class="tile tile--specimen tile--sp1" href="models.html">
+      <img src="images/derived/tiles/tile-spec-tranquebarica.jpg" width="150" height="230" loading="lazy" alt="Cicindela tranquebarica specimen" />
+      <span class="tile-id" aria-hidden="true">Spec-01 · RGB</span>
+      <span class="tile-box" aria-hidden="true" style="--x:30%;--y:11%;--w:40%;--h:78%"><span class="tile-tag tile-tag--center tile-tag--below"><i>Cicindela tranquebarica</i></span></span>
+    </a>
+    <a class="tile tile--specimen tile--sp2" href="models.html">
+      <img src="images/derived/tiles/tile-spec-circumpicta.jpg" width="160" height="230" loading="lazy" alt="Eunota circumpicta specimen" />
+      <span class="tile-id" aria-hidden="true">Spec-02 · RGB</span>
+      <span class="tile-box" aria-hidden="true" style="--x:28%;--y:11%;--w:44%;--h:78%"><span class="tile-tag tile-tag--center tile-tag--below"><i>Eunota circumpicta</i></span></span>
+    </a>
+    <a class="tile tile--specimen tile--sp3" href="models.html">
+      <img src="images/derived/tiles/tile-spec-scutellaris.jpg" width="134" height="230" loading="lazy" alt="Cicindela scutellaris specimen" />
+      <span class="tile-id" aria-hidden="true">Spec-03 · RGB</span>
+      <span class="tile-box" aria-hidden="true" style="--x:31%;--y:11%;--w:38%;--h:78%"><span class="tile-tag tile-tag--center tile-tag--below"><i>Cicindela scutellaris</i></span></span>
+    </a>
+    <a class="tile tile--specimen tile--sp4" href="models.html">
+      <img src="images/derived/tiles/tile-spec-obsoletus.jpg" width="172" height="350" loading="lazy" alt="Pasimachus obsoletus specimen" />
+      <span class="tile-id" aria-hidden="true">Spec-04 · RGB</span>
+      <span class="tile-box" aria-hidden="true" style="--x:33%;--y:11%;--w:34%;--h:78%"><span class="tile-tag tile-tag--center tile-tag--below"><i>Pasimachus obsoletus</i></span></span>
+    </a>
+  </section>
 
 </main>
 
@@ -236,15 +200,17 @@
   });
 
   document.getElementById('font-size-select').addEventListener('change', (e) => {
-    document.body.classList.remove('font-small', 'font-medium', 'font-large');
-    document.body.classList.add(e.target.value);
+    applyFontSize(e.target.value);
   });
 
   document.getElementById('tts-button').addEventListener('click', () => {
     const main = document.querySelector('main.content');
     if (!main) return;
     if (speechSynthesis.speaking) return speechSynthesis.cancel();
-    speechSynthesis.speak(new SpeechSynthesisUtterance(main.innerText));
+    // Read the page text, skipping decorative labels (aria-hidden)
+    const copy = main.cloneNode(true);
+    copy.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
+    speechSynthesis.speak(new SpeechSynthesisUtterance(copy.textContent.replace(/\s+/g, ' ').trim()));
   });
 </script>
 </body>

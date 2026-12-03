@@ -4,16 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV | Blair Mirka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="js/font-size.js"></script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <nav class="sidebar" role="navigation" aria-label="Primary navigation">
+  <div class="nav-brand" aria-hidden="true"><span class="nav-brand-name">Blair Mirka</span></div>
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="research.html">Research</a>
   <a href="models.html">3D Models</a>
-  <a href="cv.html" class="active">CV</a>
+  <a href="cv.html" class="active" aria-current="page">CV</a>
   <a href="contact.html">Contact</a>
 
   <section class="accessibility-controls" aria-label="Accessibility Controls">
@@ -32,17 +39,19 @@
   </section>
 </nav>
 
-<div class="cv-outer">
-  <main class="cv-container" tabindex="0" aria-label="Curriculum Vitae">
+<main id="main" class="content" tabindex="-1" aria-label="Curriculum Vitae">
+  <article class="cv-container panel">
 
     <div class="cv-header">
+      <div>
       <h1>Blair Mirka</h1>
       <p>Ph.D. | Geography | GIS &amp; Remote Sensing</p>
-    </div>
-
+      </div>
     <div class="download-button">
       <a href="documents/BlairMirka_CV2025.pdf" target="_blank" download>📄 Download Full CV</a>
     </div>
+    </div>
+
 
     <section class="cv-section">
       <h2>Education</h2>
@@ -183,8 +192,8 @@
       </div>
     </section>
 
-  </main>
-</div>
+  </article>
+</main>
 
 <script>
   const toggleBtn = document.getElementById('accessibility-toggle');
@@ -197,8 +206,7 @@
   });
 
   document.getElementById('font-size-select').addEventListener('change', e => {
-    document.body.classList.remove('font-small', 'font-medium', 'font-large');
-    document.body.classList.add(e.target.value);
+    applyFontSize(e.target.value);
   });
 
   document.getElementById('tts-button').addEventListener('click', () => {

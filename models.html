@@ -4,15 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D Models | Blair Mirka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="js/font-size.js"></script>
+  <script src="js/pointcloud.js" defer></script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <nav class="sidebar" role="navigation" aria-label="Primary navigation">
+  <div class="nav-brand" aria-hidden="true"><span class="nav-brand-name">Blair Mirka</span></div>
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="research.html">Research</a>
-  <a href="models.html" class="active">3D Models</a>
+  <a href="models.html" class="active" aria-current="page">3D Models</a>
   <a href="cv.html">CV</a>
   <a href="contact.html">Contact</a>
 
@@ -32,19 +40,21 @@
   </section>
 </nav>
 
-<div class="models-outer">
-  <main class="content" role="main" tabindex="0" aria-label="3D Models Gallery">
-    <div class="models-wrapper">
+<main id="main" class="content" tabindex="-1" aria-label="3D Models Gallery">
+    <header class="page-head">
       <h1>3D Models</h1>
-      <p style="color:var(--ink-light);margin-top:-0.5rem;">Interactive 3D models from my research. Click and drag to explore each model.</p>
+      <p class="lede">Interactive 3D models from my research. Click and drag to explore each model.</p>
+      <div class="lidar-strip" aria-hidden="true"><canvas class="lidar-profile" data-lidar="profile" data-shape="mountains"></canvas></div>
+    </header>
 
       <div class="models-grid">
 
         <div class="model-card">
-          <div class="model-embed">
-            <iframe title="Ellipsoptera nevadica 3D model"
-              src="https://sketchfab.com/3d-models/ellipsoptera-nevadica-16f729e63d28401f83c73b1adf962b26/embed?autostart=0&ui_theme=dark"
-              allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+          <div class="model-embed" data-embed="https://sketchfab.com/3d-models/ellipsoptera-nevadica-16f729e63d28401f83c73b1adf962b26/embed?autostart=1&ui_theme=dark" data-title="Ellipsoptera nevadica 3D model">
+            <button type="button" class="model-load" aria-label="Load interactive 3D model: Ellipsoptera nevadica">
+              <img src="images/derived/models/poster-nevadica.jpg" width="720" height="405" loading="lazy" alt="Ellipsoptera nevadica 3D model preview" />
+              <span class="model-load-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z M4 7.4l8 4.6 8-4.6 M12 12v9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </button>
           </div>
           <div class="model-info">
             <h2>Ellipsoptera nevadica</h2>
@@ -54,23 +64,25 @@
         </div>
 
         <div class="model-card">
-          <div class="model-embed">
-            <iframe title="Eunota cicumpicta 3D model"
-              src="https://sketchfab.com/3d-models/eunota-cicumpicta-b3eccc66a0844f56bfe5d99f7fe567d1/embed?autostart=0&ui_theme=dark"
-              allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+          <div class="model-embed" data-embed="https://sketchfab.com/3d-models/eunota-cicumpicta-b3eccc66a0844f56bfe5d99f7fe567d1/embed?autostart=1&ui_theme=dark" data-title="Eunota circumpicta 3D model">
+            <button type="button" class="model-load" aria-label="Load interactive 3D model: Eunota circumpicta">
+              <img src="images/derived/models/poster-circumpicta.jpg" width="720" height="405" loading="lazy" alt="Eunota circumpicta 3D model preview" />
+              <span class="model-load-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z M4 7.4l8 4.6 8-4.6 M12 12v9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </button>
           </div>
           <div class="model-info">
-            <h2>Eunota cicumpicta</h2>
+            <h2>Eunota circumpicta</h2>
             <p>From the entomology collections at the Museum of Southwestern Biology, University of New Mexico.</p>
             <a class="sketchfab-link" href="https://sketchfab.com/3d-models/eunota-cicumpicta-b3eccc66a0844f56bfe5d99f7fe567d1" target="_blank" rel="noopener noreferrer">View on Sketchfab ↗</a>
           </div>
         </div>
 
         <div class="model-card">
-          <div class="model-embed">
-            <iframe title="Cicindela tranquebarica 3D model"
-              src="https://sketchfab.com/3d-models/cicindela-tranquebarica-780ed6c6558741539f54c22452f9891d/embed?autostart=0&ui_theme=dark"
-              allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+          <div class="model-embed" data-embed="https://sketchfab.com/3d-models/cicindela-tranquebarica-780ed6c6558741539f54c22452f9891d/embed?autostart=1&ui_theme=dark" data-title="Cicindela tranquebarica 3D model">
+            <button type="button" class="model-load" aria-label="Load interactive 3D model: Cicindela tranquebarica">
+              <img src="images/derived/models/poster-tranquebarica.jpg" width="720" height="405" loading="lazy" alt="Cicindela tranquebarica 3D model preview" />
+              <span class="model-load-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z M4 7.4l8 4.6 8-4.6 M12 12v9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </button>
           </div>
           <div class="model-info">
             <h2>Cicindela tranquebarica</h2>
@@ -80,10 +92,11 @@
         </div>
 
         <div class="model-card">
-          <div class="model-embed">
-            <iframe title="Colliuris pensylvanica 3D model"
-              src="https://sketchfab.com/3d-models/colliuris-pensylvanica-208bb24ff1584b8cb5f1198f698bde72/embed?autostart=0&ui_theme=dark"
-              allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+          <div class="model-embed" data-embed="https://sketchfab.com/3d-models/colliuris-pensylvanica-208bb24ff1584b8cb5f1198f698bde72/embed?autostart=1&ui_theme=dark" data-title="Colliuris pensylvanica 3D model">
+            <button type="button" class="model-load" aria-label="Load interactive 3D model: Colliuris pensylvanica">
+              <img src="images/derived/models/poster-pensylvanica.jpg" width="720" height="405" loading="lazy" alt="Colliuris pensylvanica 3D model preview" />
+              <span class="model-load-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z M4 7.4l8 4.6 8-4.6 M12 12v9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </button>
           </div>
           <div class="model-info">
             <h2>Colliuris pensylvanica</h2>
@@ -93,10 +106,11 @@
         </div>
 
         <div class="model-card">
-          <div class="model-embed">
-            <iframe title="Pasimachus obsoletus 3D model"
-              src="https://sketchfab.com/3d-models/pasimachus-obsoletus-dc6c4cdd2e44402fb5cdb1f97147a87b/embed?autostart=0&ui_theme=dark"
-              allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+          <div class="model-embed" data-embed="https://sketchfab.com/3d-models/pasimachus-obsoletus-dc6c4cdd2e44402fb5cdb1f97147a87b/embed?autostart=1&ui_theme=dark" data-title="Pasimachus obsoletus 3D model">
+            <button type="button" class="model-load" aria-label="Load interactive 3D model: Pasimachus obsoletus">
+              <img src="images/derived/models/poster-obsoletus.jpg" width="720" height="405" loading="lazy" alt="Pasimachus obsoletus 3D model preview" />
+              <span class="model-load-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z M4 7.4l8 4.6 8-4.6 M12 12v9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </button>
           </div>
           <div class="model-info">
             <h2>Pasimachus obsoletus</h2>
@@ -106,10 +120,11 @@
         </div>
 
         <div class="model-card">
-          <div class="model-embed">
-            <iframe title="Cicindela pulchra 3D model"
-              src="https://sketchfab.com/3d-models/cicindela-pluchra-9e077016ca884e218e7a92447be0947b/embed?autostart=0&ui_theme=dark"
-              allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+          <div class="model-embed" data-embed="https://sketchfab.com/3d-models/cicindela-pluchra-9e077016ca884e218e7a92447be0947b/embed?autostart=1&ui_theme=dark" data-title="Cicindela pulchra 3D model">
+            <button type="button" class="model-load" aria-label="Load interactive 3D model: Cicindela pulchra">
+              <img src="images/derived/models/poster-pulchra.jpg" width="720" height="405" loading="lazy" alt="Cicindela pulchra 3D model preview" />
+              <span class="model-load-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z M4 7.4l8 4.6 8-4.6 M12 12v9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </button>
           </div>
           <div class="model-info">
             <h2>Cicindela pulchra</h2>
@@ -119,10 +134,11 @@
         </div>
 
         <div class="model-card">
-          <div class="model-embed">
-            <iframe title="Cicindela scutellaris 3D model"
-              src="https://sketchfab.com/3d-models/cicindela-scutellaris-1e23f6083d594f0bb8d704ee671d42f7/embed?autostart=0&ui_theme=dark"
-              allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+          <div class="model-embed" data-embed="https://sketchfab.com/3d-models/cicindela-scutellaris-1e23f6083d594f0bb8d704ee671d42f7/embed?autostart=1&ui_theme=dark" data-title="Cicindela scutellaris 3D model">
+            <button type="button" class="model-load" aria-label="Load interactive 3D model: Cicindela scutellaris">
+              <img src="images/derived/models/poster-scutellaris.jpg" width="720" height="405" loading="lazy" alt="Cicindela scutellaris 3D model preview" />
+              <span class="model-load-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z M4 7.4l8 4.6 8-4.6 M12 12v9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </button>
           </div>
           <div class="model-info">
             <h2>Cicindela scutellaris</h2>
@@ -132,11 +148,24 @@
         </div>
 
       </div><!-- /.models-grid -->
-    </div><!-- /.models-wrapper -->
-  </main>
-</div>
+</main>
 
 <script>
+  // ── 3D models: load the Sketchfab viewer only when asked ─────────
+  document.querySelectorAll('.model-embed[data-embed]').forEach(box => {
+    const btn = box.querySelector('.model-load');
+    btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.title = box.dataset.title;
+      frame.src = box.dataset.embed;
+      frame.allow = 'autoplay; fullscreen; xr-spatial-tracking';
+      frame.setAttribute('allowfullscreen', '');
+      box.replaceChild(frame, btn);
+      box.classList.add('is-loaded');
+      frame.focus();
+    });
+  });
+
   const toggleBtn = document.getElementById('accessibility-toggle');
   const menu = document.getElementById('accessibility-menu');
 
@@ -147,8 +176,7 @@
   });
 
   document.getElementById('font-size-select').addEventListener('change', e => {
-    document.body.classList.remove('font-small', 'font-medium', 'font-large');
-    document.body.classList.add(e.target.value);
+    applyFontSize(e.target.value);
   });
 
   document.getElementById('tts-button').addEventListener('click', () => {
