@@ -317,20 +317,35 @@
     var relief = anchor ? 0.35 : 1;                    // anchored orb: smoother, rounder outline
     var perspK = anchor ? 0.06 : 0.22;                 // and less perspective bulge
     var rand = rng(7);
+    var surfN = n, scatterN = Math.round(n * 0.12);      // + sparse "scan noise" around the globe
+    n = surfN + scatterN;
     var px = new Float32Array(n), py = new Float32Array(n), pz = new Float32Array(n);
     var bins = [];
     for (var b = 0; b < BINS; b++) bins.push([]);
+    function binOf(t) { return Math.max(0, Math.min(BINS - 1, Math.floor(t * BINS))); }
     var golden = Math.PI * (3 - Math.sqrt(5));
-    for (var i = 0; i < n; i++) {
-      var y = 1 - (i + 0.5) / n * 2;                 // Fibonacci sphere: even coverage
-      var ring = Math.sqrt(1 - y * y);
-      var lon = i * golden, lat = Math.asin(y);
+    for (var i = 0; i < surfN; i++) {
+      // Fibonacci sphere for even coverage, jittered so its spiral pattern doesn't show at the poles
+      var y = 1 - (i + 0.5) / surfN * 2;
+      y = Math.max(-1, Math.min(1, y + (rand() - 0.5) * 2.2 / surfN * 6));
+      var lat = Math.asin(y) + (rand() - 0.5) * 0.05;
+      var lon = i * golden + (rand() - 0.5) * 0.6 * golden;
       // gentle relief so the surface reads like scanned terrain, plus scan jitter
-      var r = 1 + relief * (0.045 * Math.sin(3 * lat + 1.3) * Math.cos(4 * lon) + 0.025 * Math.sin(7 * lon + 5 * lat) + (rand() - 0.5) * 0.02);
-      px[i] = Math.cos(lon) * ring * r;
-      py[i] = y * r;
-      pz[i] = Math.sin(lon) * ring * r;
-      bins[Math.min(BINS - 1, Math.floor((y + 1) / 2 * BINS))].push(i);
+      var bump = 0.045 * Math.sin(3 * lat + 1.3) * Math.cos(4 * lon) + 0.025 * Math.sin(7 * lon + 5 * lat);
+      var r = 1 + relief * (bump + (rand() - 0.5) * 0.02);
+      px[i] = Math.cos(lon) * Math.cos(lat) * r;
+      py[i] = Math.sin(lat) * r;
+      pz[i] = Math.cos(lat) * Math.sin(lon) * r;
+      // Colour: mostly by latitude, mixed with the terrain and some randomness so the
+      // caps aren't solid bands of one colour
+      bins[binOf(0.5 * (py[i] + 1) / 2 + 0.3 * (bump / 0.07 + 0.5) + 0.2 * rand())].push(i);
+    }
+    for (var s2 = surfN; s2 < n; s2++) {
+      // stray returns just off the surface, any direction, any colour
+      var u = rand() * 2 - 1, th = rand() * Math.PI * 2, rr = 1.03 + Math.pow(rand(), 2) * 0.2;
+      var q = Math.sqrt(1 - u * u);
+      px[s2] = Math.cos(th) * q * rr; py[s2] = u * rr; pz[s2] = Math.sin(th) * q * rr;
+      bins[binOf(rand())].push(s2);
     }
 
     var W = 0, H = 0;
@@ -407,9 +422,99 @@
     start();
   }
 
+  /* ── Scatter: random LiDAR returns around an element (the contact card) ──
+     <canvas data-lidar="scatter" data-center="<selector>">. Points hug the element's
+     border in a band that is densest at the edge and fades out within ~100 px. Each has a random depth: near
+     points are larger and brighter and shift further with the pointer (parallax);
+     all of them float very slightly. */
+  function setupScatter(canvas) {
+    var ctx = canvas.getContext('2d');
+    var anchor = document.querySelector(canvas.getAttribute('data-center') || 'main');
+    if (!ctx || !anchor) return;
+    var colors = rampColors(RAMP_LIGHT);
+    var small = window.innerWidth < 768;
+    var wholePage = canvas.getAttribute('data-spread') === 'page';
+    // data-spread="page": an even scatter over the whole page PLUS a denser band hugging
+    // the element's border. Otherwise only the band.
+    var bandN = small ? 900 : 1800, pageN = wholePage ? (small ? 700 : 1400) : 0;
+    var n = bandN + pageN;
+    var rand = rng(31);
+    // Each point hangs off the card's border: pu = where along the perimeter (0..1),
+    // po = how far out from the edge (CSS px, mostly close), pt = sideways spread.
+    var pu = new Float32Array(n), po = new Float32Array(n), pt = new Float32Array(n);
+    var dep = new Float32Array(n), ph = new Float32Array(n);
+    var bins = [[], []];                                  // far, near passes
+    var colorOf = new Uint8Array(n);
+    for (var i = 0; i < n; i++) {
+      pu[i] = rand();
+      po[i] = Math.min(200, 2 + -Math.log(1 - rand() * 0.999) * (small ? 18 : 30));
+      pt[i] = (rand() - 0.5) * 1.6;
+      dep[i] = 0.15 + rand() * 0.85;
+      ph[i] = rand() * Math.PI * 2;
+      colorOf[i] = Math.floor(rand() * BINS);
+      bins[dep[i] > 0.55 ? 1 : 0].push(i);
+    }
+
+    var W = 0, H = 0;
+    function resize() {
+      W = Math.max(1, Math.round(window.innerWidth * DPR));
+      H = Math.max(1, Math.round(window.innerHeight * DPR));
+      canvas.width = W; canvas.height = H;
+    }
+
+    var animate = !reduceMotion;
+    var tiltX = 0, tiltY = 0, aimX = 0, aimY = 0, t0 = performance.now();
+
+    function draw(now) {
+      if (animate) { tiltX += (aimX - tiltX) * 0.05; tiltY += (aimY - tiltY) * 0.05; }
+      var t = animate ? (now - t0) / 1000 : 0;
+      var ar = anchor.getBoundingClientRect();
+      var L = ar.left * DPR, T = ar.top * DPR, w = ar.width * DPR, h = ar.height * DPR;
+      var P = 2 * (w + h);
+      ctx.clearRect(0, 0, W, H);
+      for (var pass = 0; pass < 2; pass++) {
+        ctx.globalAlpha = pass ? 0.75 : 0.35;
+        var list = bins[pass];
+        for (var k = 0; k < list.length; k++) {
+          var i = list[k], d = dep[i];
+          // point on the border (clockwise from top-left), then pushed outward
+          var along = pu[i] * P, o = po[i] * DPR, sx0, sy0, nx, ny;
+          if (along < w)            { sx0 = L + along;         sy0 = T;             nx = 0;  ny = -1; }
+          else if (along < w + h)   { sx0 = L + w;             sy0 = T + along - w;  nx = 1;  ny = 0; }
+          else if (along < 2*w + h) { sx0 = L + w - (along - w - h); sy0 = T + h;  nx = 0;  ny = 1; }
+          else                      { sx0 = L;                 sy0 = T + h - (along - 2*w - h); nx = -1; ny = 0; }
+          if (i >= bandN) { sx0 = pu[i] * W; sy0 = (pt[i] / 1.6 + 0.5) * H; o = 0; }   // page scatter
+          var x = sx0 + nx * o + ny * o * pt[i] * -1 + tiltX * d * 22 * DPR + Math.sin(t * 0.5 + ph[i]) * 3 * d * DPR;
+          var y = sy0 + ny * o + nx * o * pt[i] + tiltY * d * 18 * DPR + Math.cos(t * 0.4 + ph[i]) * 3 * d * DPR;
+          var sz = (0.9 + d * 1.6) * DPR;
+          ctx.fillStyle = colors[colorOf[i]];
+          ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    var raf = 0;
+    function loop(now) { draw(now); raf = document.hidden ? 0 : requestAnimationFrame(loop); }
+    function start() { if (animate && !raf && !document.hidden) raf = requestAnimationFrame(loop); }
+
+    resize();
+    draw(performance.now());
+    window.addEventListener('resize', function () { resize(); if (!raf) draw(performance.now()); });
+    if (!animate) return;
+    window.addEventListener('pointermove', function (e) {
+      aimX = (e.clientX / window.innerWidth - 0.5) * 2;
+      aimY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else start(); });
+    start();
+  }
+
   for (var c = 0; c < canvases.length; c++) {
     try {
-      if (canvases[c].getAttribute('data-lidar') === 'orb') setupOrb(canvases[c]);
+      var kind = canvases[c].getAttribute('data-lidar');
+      if (kind === 'orb') setupOrb(canvases[c]);
+      else if (kind === 'scatter') setupScatter(canvases[c]);
       else setup(canvases[c]);
     } catch (e) { /* decorative only: never break the page */ }
   }
