@@ -431,12 +431,18 @@
     var ctx = canvas.getContext('2d');
     var anchor = document.querySelector(canvas.getAttribute('data-center') || 'main');
     if (!ctx || !anchor) return;
-    var colors = rampColors(RAMP_LIGHT);
+    // Compact version for the sidebar wordmark: drawn inside its own small canvas,
+    // fewer points, tighter halo, lighter colours for the dark sidebar, gentler parallax.
+    var compact = canvas.getAttribute('data-size') === 'compact';
+    var colors = rampColors(canvas.closest('.sidebar') ? RAMP_DARK : RAMP_LIGHT);
     var small = window.innerWidth < 768;
     var wholePage = canvas.getAttribute('data-spread') === 'page';
     // data-spread="page": an even scatter over the whole page PLUS a denser band hugging
     // the element's border. Otherwise only the band.
-    var bandN = small ? 900 : 1800, pageN = wholePage ? (small ? 700 : 1400) : 0;
+    var bandN = compact ? 450 : (small ? 900 : 1800);
+    var pageN = !wholePage ? 0 : compact ? 140 : (small ? 700 : 1400);
+    var sigma = compact ? 8 : (small ? 18 : 30), cap = compact ? 40 : 200;
+    var drift = compact ? 1.2 : 3, pull = compact ? 0.2 : 1;
     var n = bandN + pageN;
     var rand = rng(31);
     // Each point hangs off the card's border: pu = where along the perimeter (0..1),
@@ -447,7 +453,7 @@
     var colorOf = new Uint8Array(n);
     for (var i = 0; i < n; i++) {
       pu[i] = rand();
-      po[i] = Math.min(200, 2 + -Math.log(1 - rand() * 0.999) * (small ? 18 : 30));
+      po[i] = Math.min(cap, (compact ? 1 : 2) + -Math.log(1 - rand() * 0.999) * sigma);
       pt[i] = (rand() - 0.5) * 1.6;
       dep[i] = 0.15 + rand() * 0.85;
       ph[i] = rand() * Math.PI * 2;
@@ -457,8 +463,9 @@
 
     var W = 0, H = 0;
     function resize() {
-      W = Math.max(1, Math.round(window.innerWidth * DPR));
-      H = Math.max(1, Math.round(window.innerHeight * DPR));
+      var cr = canvas.getBoundingClientRect();
+      W = Math.max(1, Math.round((compact ? cr.width : window.innerWidth) * DPR));
+      H = Math.max(1, Math.round((compact ? cr.height : window.innerHeight) * DPR));
       canvas.width = W; canvas.height = H;
     }
 
@@ -468,8 +475,8 @@
     function draw(now) {
       if (animate) { tiltX += (aimX - tiltX) * 0.05; tiltY += (aimY - tiltY) * 0.05; }
       var t = animate ? (now - t0) / 1000 : 0;
-      var ar = anchor.getBoundingClientRect();
-      var L = ar.left * DPR, T = ar.top * DPR, w = ar.width * DPR, h = ar.height * DPR;
+      var ar = anchor.getBoundingClientRect(), cr = compact ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
+      var L = (ar.left - cr.left) * DPR, T = (ar.top - cr.top) * DPR, w = ar.width * DPR, h = ar.height * DPR;
       var P = 2 * (w + h);
       ctx.clearRect(0, 0, W, H);
       for (var pass = 0; pass < 2; pass++) {
@@ -484,9 +491,9 @@
           else if (along < 2*w + h) { sx0 = L + w - (along - w - h); sy0 = T + h;  nx = 0;  ny = 1; }
           else                      { sx0 = L;                 sy0 = T + h - (along - 2*w - h); nx = -1; ny = 0; }
           if (i >= bandN) { sx0 = pu[i] * W; sy0 = (pt[i] / 1.6 + 0.5) * H; o = 0; }   // page scatter
-          var x = sx0 + nx * o + ny * o * pt[i] * -1 + tiltX * d * 22 * DPR + Math.sin(t * 0.5 + ph[i]) * 3 * d * DPR;
-          var y = sy0 + ny * o + nx * o * pt[i] + tiltY * d * 18 * DPR + Math.cos(t * 0.4 + ph[i]) * 3 * d * DPR;
-          var sz = (0.9 + d * 1.6) * DPR;
+          var x = sx0 + nx * o + ny * o * pt[i] * -1 + tiltX * d * 22 * pull * DPR + Math.sin(t * 0.5 + ph[i]) * drift * d * DPR;
+          var y = sy0 + ny * o + nx * o * pt[i] + tiltY * d * 18 * pull * DPR + Math.cos(t * 0.4 + ph[i]) * drift * d * DPR;
+          var sz = (compact ? 0.8 + d * 1.0 : 0.9 + d * 1.6) * DPR;
           ctx.fillStyle = colors[colorOf[i]];
           ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
         }

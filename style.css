@@ -353,6 +353,15 @@ nav.sidebar > a[aria-current="page"] {
     line-height: 1.2;
     color: var(--nav-active);
   }
+  /* LiDAR scatter around the wordmark (js/pointcloud.js, compact scatter) */
+  .nav-brand-name { display: inline-block; position: relative; z-index: 1; }
+  .nav-brand::after { display: none; }
+  .brand-scatter {
+    position: absolute;
+    left: 0; top: -1rem;
+    width: 100%; height: calc(100% + 1rem);
+    pointer-events: none;
+  }
 
   nav.sidebar > a {
     font-size: 0.95rem;
