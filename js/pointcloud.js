@@ -311,6 +311,11 @@
     var colors = rampColors(RAMP_LIGHT);
     var small = window.innerWidth < 768;
     var n = small ? 1400 : 3200;
+    // Optional data-center="<selector>": centre a rounder orb exactly behind that element
+    var anchorSel = canvas.getAttribute('data-center');
+    var anchor = anchorSel ? document.querySelector(anchorSel) : null;
+    var relief = anchor ? 0.35 : 1;                    // anchored orb: smoother, rounder outline
+    var perspK = anchor ? 0.06 : 0.22;                 // and less perspective bulge
     var rand = rng(7);
     var px = new Float32Array(n), py = new Float32Array(n), pz = new Float32Array(n);
     var bins = [];
@@ -321,16 +326,13 @@
       var ring = Math.sqrt(1 - y * y);
       var lon = i * golden, lat = Math.asin(y);
       // gentle relief so the surface reads like scanned terrain, plus scan jitter
-      var r = 1 + 0.045 * Math.sin(3 * lat + 1.3) * Math.cos(4 * lon) + 0.025 * Math.sin(7 * lon + 5 * lat) + (rand() - 0.5) * 0.02;
+      var r = 1 + relief * (0.045 * Math.sin(3 * lat + 1.3) * Math.cos(4 * lon) + 0.025 * Math.sin(7 * lon + 5 * lat) + (rand() - 0.5) * 0.02);
       px[i] = Math.cos(lon) * ring * r;
       py[i] = y * r;
       pz[i] = Math.sin(lon) * ring * r;
       bins[Math.min(BINS - 1, Math.floor((y + 1) / 2 * BINS))].push(i);
     }
 
-    // Optional data-center="<selector>": centre the orb behind that element (e.g. the contact card)
-    var anchorSel = canvas.getAttribute('data-center');
-    var anchor = anchorSel ? document.querySelector(anchorSel) : null;
     var W = 0, H = 0;
     var sx = new Float32Array(n), sy = new Float32Array(n), front = new Uint8Array(n), ps = new Float32Array(n);
     function resize() {
@@ -355,8 +357,8 @@
       if (anchor) {
         var ar = anchor.getBoundingClientRect();
         R = Math.max(Math.min(W, H) * 0.42, Math.min(Math.hypot(ar.width, ar.height) * 0.5 * DPR * 0.88, H * 0.44));
-        cx = (ar.left + ar.width / 2) * DPR + tiltX * 30 * DPR;
-        cy = (ar.top + ar.height / 2) * DPR + tiltY * 24 * DPR;
+        cx = (ar.left + ar.width / 2) * DPR;            // stays dead centre; the pointer only turns it
+        cy = (ar.top + ar.height / 2) * DPR;
       } else {
         R = small ? W * 0.48 : Math.min(W, H) * 0.42;
         cx = small ? W * 0.78 : W * 0.8 + tiltX * 40 * DPR;
@@ -367,7 +369,7 @@
       for (var i = 0; i < n; i++) {
         var x1 = px[i] * ca + pz[i] * sa, z1 = -px[i] * sa + pz[i] * ca;   // spin about vertical axis
         var y2 = py[i] * ct - z1 * st, z2 = py[i] * st + z1 * ct;          // tilt toward viewer
-        var persp = 1 / (1 - z2 * 0.22);
+        var persp = 1 / (1 - z2 * perspK);
         sx[i] = cx + x1 * R * persp;
         sy[i] = cy - y2 * R * persp;
         front[i] = z2 > 0 ? 1 : 0;
