@@ -1543,6 +1543,9 @@ body.high-contrast .panel               { background: #fff !important; border-co
 .cv-item em { color: var(--muted); }
 .cv-item a { color: var(--accent); text-decoration-color: rgba(31,107,74,0.35); }
 .cv-item a:hover { color: var(--sky-text); }
+.cv-bullets { margin: var(--s2) 0 0; padding-left: 1.1rem; }
+.cv-bullets li { margin-bottom: var(--s1); }
+.cv-bullets li::marker { color: var(--leaf); }
 
 /* ════════════════════════════════════════════════════════════════
    CONTACT — data readout
